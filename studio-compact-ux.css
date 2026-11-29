@@ -1,0 +1,60 @@
+/* PIXEL-BMister | Compact Studio UX (non-destructive enhancement).
+   Loaded last. No elements or controls are removed; game and drawing logic unchanged. */
+:root{
+ --ux-focus:#b8a9ec;
+ --ux-radius:5px;
+ --ux-hairline:#3a3941;
+}
+.topbar{gap:10px!important;padding-inline:12px!important}
+.brand{font-size:15px!important;letter-spacing:-.2px}
+.brand-icon{width:28px!important;height:28px!important}
+.top-actions{gap:4px!important}
+.top-actions .btn{padding:7px 9px!important}
+.top-actions .icon-btn{width:32px;height:32px}
+.document-tabs{gap:2px!important}
+.document-tab{min-width:108px;max-width:215px;border-radius:5px 5px 0 0}
+.workspace>.tools{width:54px!important;padding:9px 5px!important;gap:8px}
+.tools .tool-group,.tools .tools-bottom{gap:5px!important}
+.tools .tool{width:38px!important;height:38px!important;border-radius:5px!important}
+.tools .tool svg{width:20px;height:20px}
+.tools .tool.active{box-shadow:inset 3px 0 0 #c3b9e0!important;border-color:#867c9d}
+.editor>.canvas-header{height:38px!important;min-height:38px;gap:6px}
+.canvas-header .eyebrow{letter-spacing:.7px}
+.canvas-header .canvas-toolbar{gap:3px}
+.editor>.canvas-viewport{padding:20px!important}
+.canvas-shadow{box-shadow:0 8px 24px #0006!important}
+.editor>.timeline:not(.studio-timeline-minimized){height:190px!important}
+.timeline>.section-head{height:37px!important;min-height:37px}
+.timeline .frame-strip{padding:7px 10px}
+.workspace>.inspector{width:clamp(235px,24vw,310px);max-width:34vw}
+.inspector .panel{margin-bottom:7px}
+.inspector .panel-head{min-height:34px}
+.inspector .panel-head strong{font-size:12px;font-weight:650}
+.inspector .panel-content{min-width:0}
+.inspector .inspector-toggle-row{min-height:32px}
+.inspector input,.inspector select{accent-color:var(--ux-focus)}
+:where(button,summary,input,select,textarea,[tabindex]):focus-visible{
+ outline:2px solid var(--ux-focus)!important;outline-offset:2px!important;
+}
+:where(button,summary){-webkit-tap-highlight-color:transparent}
+:where(button,summary):not(:disabled){transition:background-color .12s ease,border-color .12s ease}
+:where(.tool,.mini-btn,.icon-btn):hover{border-color:#857c99}
+@media(max-width:1199px) and (min-width:721px){
+ .workspace>.inspector{width:clamp(220px,25vw,270px);max-width:35vw}
+ .editor>.canvas-viewport{padding:14px!important}
+}
+@media(max-width:720px){
+ .topbar{padding-inline:6px!important}
+ .brand{font-size:12px!important}
+ .workspace>.tools{width:48px!important;padding:6px 3px!important}
+ .tools .tool{width:35px!important;height:35px!important}
+ .editor>.canvas-viewport{padding:8px!important}
+ .workspace>.inspector{width:100%;max-width:100%}
+ .editor>.timeline:not(.studio-timeline-minimized){height:174px!important}
+}
+@media(max-height:660px) and (min-width:721px){
+ .editor>.timeline:not(.studio-timeline-minimized){height:min(165px,27dvh)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ :where(button,summary){transition:none!important}
+}
