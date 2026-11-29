@@ -58,3 +58,11 @@
 @media(prefers-reduced-motion:reduce){
  :where(button,summary){transition:none!important}
 }
+
+/* Brush studio panel */
+.brush-library-panel{display:grid;gap:9px;padding:10px;margin:8px 0;border:1px solid #4a4653;background:#242329;border-radius:6px}
+.brush-library-panel .pro-setting{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:11px;color:#d3cfdb}
+.brush-library-panel .pro-setting select{width:100%;min-width:0;padding:7px;border-radius:5px;background:#303038;color:#f3f0f7;border:1px solid #57515f}
+.brush-library-panel .pro-setting input[type=range]{width:100%;accent-color:#afa1ca}
+.brush-library-panel output{float:right;color:#cbbdde;font-variant-numeric:tabular-nums}
+.brush-library-tip{margin:0;font-size:10px;line-height:1.45;color:#a8a3b1}
