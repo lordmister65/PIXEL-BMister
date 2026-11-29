@@ -212,3 +212,80 @@
  }
  .app.studio-large-active .workspace>.inspector-resizer{display:none!important}
 }
+
+/* Critical fix: restore every original tool button in the 10K workspace.
+   The rail is a fixed column; only its contents scroll, never the editor over it. */
+.app.studio-large-active .workspace>.tools{
+ display:flex!important;
+ flex:0 0 56px!important;
+ width:56px!important;
+ min-width:56px!important;
+ max-width:56px!important;
+ padding:8px 5px!important;
+ box-sizing:border-box!important;
+ visibility:visible!important;
+ opacity:1!important;
+ pointer-events:auto!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
+}
+.app.studio-large-active .workspace>.tools>.tool-group,
+.app.studio-large-active .workspace>.tools>.tools-bottom{
+ display:flex!important;
+ width:100%!important;
+ min-width:0!important;
+ height:auto!important;
+ min-height:max-content!important;
+ flex:0 0 auto!important;
+ flex-flow:column nowrap!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ gap:5px!important;
+ visibility:visible!important;
+ opacity:1!important;
+}
+.app.studio-large-active .workspace>.tools .tool{
+ display:grid!important;
+ position:relative!important;
+ flex:0 0 40px!important;
+ width:40px!important;
+ min-width:40px!important;
+ max-width:40px!important;
+ height:40px!important;
+ min-height:40px!important;
+ place-items:center!important;
+ visibility:visible!important;
+ opacity:1!important;
+ pointer-events:auto!important;
+ color:#e0dbe8;
+}
+.app.studio-large-active .workspace>.tools .tool svg{
+ display:block!important;
+ width:22px!important;
+ height:22px!important;
+ visibility:visible!important;
+ opacity:1!important;
+}
+.app.studio-large-active .workspace>.editor{
+ flex:1 1 0!important;
+ min-width:0!important;
+}
+@media(max-width:720px){
+ .app.studio-large-active .workspace>.tools{
+  grid-column:1!important;
+  grid-row:1!important;
+  flex:none!important;
+  width:48px!important;
+  min-width:48px!important;
+  max-width:48px!important;
+  padding:6px 3px!important;
+ }
+ .app.studio-large-active .workspace>.tools .tool{
+  width:38px!important;
+  min-width:38px!important;
+  max-width:38px!important;
+  height:38px!important;
+  min-height:38px!important;
+  flex-basis:38px!important;
+ }
+}
