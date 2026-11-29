@@ -44,7 +44,21 @@ function zoom(){let s=document.querySelector('.canvas-stack');s.style.width=w*z+
 function resize(){[c,gc,oc,nc].forEach(el=>{el.width=w;el.height=h;});$('dimensions').textContent=w+' × '+h;$('sizeInfo').textContent=w+' × '+h+' px';$('newWidth').value=w;$('newHeight').value=h;zoom();}
 function point(e){let r=oc.getBoundingClientRect();return{x:clamp(Math.floor((e.clientX-r.left)*w/r.width),0,w-1),y:clamp(Math.floor((e.clientY-r.top)*h/r.height),0,h-1)};}
 function pixel(x,y,paint){if(x<0||x>=w||y<0||y>=h)return;let i=index(x,y),p=layer().pixels;for(let j=0;j<4;j++)p[i+j]=paint[j];}
-function stamp(x,y,paint){for(const p of pro.brushPoints(x,y,size,$('brushShape').value)){pixel(p.x,p.y,paint);if($('mirrorDraw').checked)pixel(w-1-p.x,p.y,paint);}}
+function stamp(x,y,paint){
+ const opacity=window.PixelBrushLibrary?.opacity?.()??1;
+ const inkPixel=(px,py)=>{
+  if(px<0||px>=w||py<0||py>=h)return;
+  if(paint[3]===0||opacity>=1){pixel(px,py,paint);return;}
+  const pixels=layer().pixels,i=index(px,py),srcA=opacity*(paint[3]/255),dstA=pixels[i+3]/255;
+  const outA=srcA+dstA*(1-srcA);
+  for(let channel=0;channel<3;channel++)pixels[i+channel]=outA>0?Math.round((paint[channel]*srcA+pixels[i+channel]*dstA*(1-srcA))/outA):0;
+  pixels[i+3]=Math.round(outA*255);
+ };
+ for(const p of pro.brushPoints(x,y,size,$('brushShape').value)){
+  inkPixel(p.x,p.y);
+  if($('mirrorDraw').checked)inkPixel(w-1-p.x,p.y);
+ }
+}
 const paint=()=>[...rgb(ink),255],erase=()=>[0,0,0,0];
 function fill(x,y){let p=layer().pixels,i=index(x,y),before=Array.from(p.slice(i,i+4)),after=paint();if(before.every((v,j)=>v===after[j]))return;let todo=[y*w+x],seen=new Uint8Array(w*h);while(todo.length){let q=todo.pop();if(seen[q])continue;seen[q]=1;let i=q*4;if(!before.every((v,j)=>v===p[i+j]))continue;for(let j=0;j<4;j++)p[i+j]=after[j];let x=q%w,y=Math.floor(q/w);if(x>0)todo.push(q-1);if(x<w-1)todo.push(q+1);if(y>0)todo.push(q-w);if(y<h-1)todo.push(q+w);}}
 function setColor(value){if(!/^#[0-9a-f]{6}$/i.test(value))return;ink=value.toLowerCase();updateWheelFromColor(ink);$('colorInput').value=ink;$('hexInput').value=ink.slice(1).toUpperCase();let [r,g,b]=rgb(ink);$('redInput').value=r;$('greenInput').value=g;$('blueInput').value=b;$('colorPreview').style.background=ink;document.querySelectorAll('.swatch').forEach(b=>b.classList.toggle('active',b.dataset.color===ink));}

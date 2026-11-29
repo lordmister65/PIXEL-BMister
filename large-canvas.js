@@ -104,7 +104,7 @@ function stamp(x,y,erase){
   checkpoint(tx,ty);
   const c=tile(l,tx,ty,true),context=c.getContext('2d');
   if(erase)context.clearRect(xx%TILE,yy%TILE,1,1);
-  else{context.fillStyle=color;context.fillRect(xx%TILE,yy%TILE,1,1);}
+  else{context.save();context.globalAlpha=root.PixelBrushLibrary?.opacity?.()??1;context.fillStyle=color;context.fillRect(xx%TILE,yy%TILE,1,1);context.restore();}
  }}
 }
 /* Bounded selection and flood operations: never allocate a dense 10K bitmap. */
